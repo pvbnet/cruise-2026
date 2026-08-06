@@ -1,0 +1,46 @@
+export type MapId = "cruise" | "netherlands" | "western-usa";
+
+export type DetailLinkType = "photos" | "instagram" | "diary" | "other";
+
+export type TripPhase =
+  | "pre-cruise"
+  | "cruise"
+  | "istanbul"
+  | "amsterdam"
+  | "travel";
+
+export type Activity = {
+  time?: string;
+  label: string;
+  href?: string;
+};
+
+export type DetailLink = {
+  label: string;
+  href: string;
+  type?: DetailLinkType;
+};
+
+export type TripStage = {
+  id: string;
+  kind: "pre" | "day" | "post";
+  dayNumber?: number;
+  date?: string;
+  title: string;
+  location?: string;
+  summary: string;
+  activities: Activity[];
+  detailLinks: DetailLink[];
+  phase: TripPhase;
+  localTimezone?: string;
+  mapId: MapId;
+  mapHighlight?: string;
+};
+
+export type MapMarker = {
+  left: string;
+  top: string;
+  label: string;
+};
+
+export type StageStatus = "past" | "current" | "future";
