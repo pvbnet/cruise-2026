@@ -1,3 +1,4 @@
+import { getMapOverlay } from "../data/tripStages";
 import type { TripStage } from "../types";
 import { StageMap } from "./StageMap";
 
@@ -24,11 +25,7 @@ function HeaderPhoto({ src, alt, className }: HeaderPhotoProps) {
 export function HeaderImageRow({ stage }: HeaderImageRowProps) {
   return (
     <div className="mt-4 flex flex-wrap items-start gap-4">
-      <StageMap
-        mapId={stage.mapId}
-        highlightKey={stage.mapHighlight}
-        compact
-      />
+      <StageMap overlay={getMapOverlay(stage)} compact />
       <HeaderPhoto
         className="hidden lg:block"
         src="/assets/illuminated-parthenon-athens.jpg"

@@ -95,7 +95,7 @@ Same as Google Photos — rebuild and `firebase deploy`.
 
 | Date | Stage `id` | `dayNumber` |
 |------|------------|-------------|
-| Pre-trip | `pre-trip` | — |
+| T-minus 0 | `pre-trip` | — |
 | Aug 17 | `day-0` | 0 |
 | Aug 18 | `day-1` | 1 |
 | Aug 19 | `day-2` | 2 |
@@ -113,7 +113,7 @@ Same as Google Photos — rebuild and `firebase deploy`.
 | Aug 31 | `day-14` | 14 |
 | Sep 1 | `day-15` | 15 |
 | Sep 2 | `day-16` | 16 |
-| Post-trip | `post-trip` | — |
+| Splashdown | `post-trip` | — |
 
 ---
 

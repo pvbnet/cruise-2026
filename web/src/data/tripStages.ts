@@ -1,4 +1,4 @@
-import type { TripStage } from "../types";
+import type { MapOverlay, TripStage } from "../types";
 
 const WELCOME_PICKUPS =
   "https://traveler.welcomepickups.com/traveler_app/trip/WBAaa5bz/transfer/vBW7J6eqGnkp?travelers_access_token=coyRCyvgL9u4IEcyjRqGsBd-X0UuvSCZk6wOA8nKOr8&utm_campaign=trip_booked_confirmation_v3&utm_medium=email&utm_source=crm_traveler";
@@ -13,15 +13,13 @@ export const tripStages: TripStage[] = [
   {
     id: "pre-trip",
     kind: "pre",
-    title: "Pre-trip",
+    title: "T-minus 0",
     location: "Portland, OR",
     summary:
       "Countdown to departure. Final packing, travel documents, and anticipation before flying from Portland to Athens.",
     activities: [],
     detailLinks: [],
     phase: "pre-cruise",
-    mapId: "western-usa",
-    mapHighlight: "portland",
   },
   {
     id: "day-0",
@@ -45,8 +43,7 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "travel",
     localTimezone: "America/Los_Angeles",
-    mapId: "western-usa",
-    mapHighlight: "portland",
+    mapHighlight: "athens",
   },
   {
     id: "day-1",
@@ -68,7 +65,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "cruise",
     localTimezone: "Europe/Athens",
-    mapId: "cruise",
     mapHighlight: "athens",
   },
   {
@@ -94,7 +90,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "cruise",
     localTimezone: "Europe/Athens",
-    mapId: "cruise",
     mapHighlight: "athens",
   },
   {
@@ -115,7 +110,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "cruise",
     localTimezone: "Europe/Athens",
-    mapId: "cruise",
     mapHighlight: "heraklion",
   },
   {
@@ -132,7 +126,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "cruise",
     localTimezone: "Europe/Athens",
-    mapId: "cruise",
     mapHighlight: "rhodes",
   },
   {
@@ -158,7 +151,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "cruise",
     localTimezone: "Europe/Athens",
-    mapId: "cruise",
     mapHighlight: "kusadasi",
   },
   {
@@ -179,7 +171,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "cruise",
     localTimezone: "Europe/Athens",
-    mapId: "cruise",
     mapHighlight: "canakkale",
   },
   {
@@ -201,7 +192,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "cruise",
     localTimezone: "Europe/Istanbul",
-    mapId: "cruise",
     mapHighlight: "istanbul",
   },
   {
@@ -225,7 +215,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "istanbul",
     localTimezone: "Europe/Istanbul",
-    mapId: "cruise",
     mapHighlight: "istanbul",
   },
   {
@@ -244,7 +233,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "istanbul",
     localTimezone: "Europe/Istanbul",
-    mapId: "cruise",
     mapHighlight: "istanbul",
   },
   {
@@ -269,8 +257,7 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "amsterdam",
     localTimezone: "Europe/Amsterdam",
-    mapId: "netherlands",
-    mapHighlight: "amsterdam",
+    mapHighlight: "istanbul",
   },
   {
     id: "day-11",
@@ -284,8 +271,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "amsterdam",
     localTimezone: "Europe/Amsterdam",
-    mapId: "netherlands",
-    mapHighlight: "amsterdam",
   },
   {
     id: "day-12",
@@ -299,8 +284,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "amsterdam",
     localTimezone: "Europe/Amsterdam",
-    mapId: "netherlands",
-    mapHighlight: "amsterdam",
   },
   {
     id: "day-13",
@@ -314,8 +297,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "amsterdam",
     localTimezone: "Europe/Amsterdam",
-    mapId: "netherlands",
-    mapHighlight: "amsterdam",
   },
   {
     id: "day-14",
@@ -329,8 +310,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "amsterdam",
     localTimezone: "Europe/Amsterdam",
-    mapId: "netherlands",
-    mapHighlight: "amsterdam",
   },
   {
     id: "day-15",
@@ -344,8 +323,6 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "amsterdam",
     localTimezone: "Europe/Amsterdam",
-    mapId: "netherlands",
-    mapHighlight: "amsterdam",
   },
   {
     id: "day-16",
@@ -369,21 +346,17 @@ export const tripStages: TripStage[] = [
     detailLinks: [],
     phase: "travel",
     localTimezone: "Europe/Amsterdam",
-    mapId: "netherlands",
-    mapHighlight: "amsterdam",
   },
   {
     id: "post-trip",
     kind: "post",
-    title: "Post-trip",
+    title: "Splashdown",
     location: "Portland, OR",
     summary:
       "Back home in Portland. Time to unpack, share photos, and relive the memories.",
     activities: [],
     detailLinks: [],
     phase: "pre-cruise",
-    mapId: "western-usa",
-    mapHighlight: "portland",
   },
 ];
 
@@ -392,7 +365,23 @@ export function getStageById(id: string): TripStage | undefined {
 }
 
 export function getStageLabel(stage: TripStage): string {
-  if (stage.kind === "pre") return "Pre-trip";
-  if (stage.kind === "post") return "Post-trip";
+  if (stage.kind === "pre") return "T-minus 0";
+  if (stage.kind === "post") return "Splashdown";
   return `Day ${stage.dayNumber}`;
+}
+
+export function getMapOverlay(stage: TripStage): MapOverlay {
+  if (stage.kind === "pre") {
+    return { type: "corner-label", text: "Countdown to departure" };
+  }
+  if (stage.kind === "post") {
+    return { type: "none" };
+  }
+  if (stage.mapHighlight) {
+    return { type: "marker", highlightKey: stage.mapHighlight };
+  }
+  if (stage.phase === "amsterdam") {
+    return { type: "corner-label", text: "In Amsterdam now" };
+  }
+  return { type: "none" };
 }

@@ -103,4 +103,4 @@ web/
 
 - **Current stage** is determined using **CET** (`Europe/Paris`), compared to each stage's calendar date
 - Activity times in the day panel are **local times** as written in the itinerary
-- Before Aug 17, 2026 → Pre-trip is highlighted; after Sep 2, 2026 → Post-trip
+- Before Aug 17, 2026 → T-minus 0 is highlighted; after Sep 2, 2026 → Splashdown

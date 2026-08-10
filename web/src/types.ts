@@ -1,6 +1,9 @@
-export type MapId = "cruise" | "netherlands" | "western-usa";
-
 export type DetailLinkType = "photos" | "instagram" | "diary" | "other";
+
+export type MapOverlay =
+  | { type: "corner-label"; text: string }
+  | { type: "marker"; highlightKey: string }
+  | { type: "none" };
 
 export type TripPhase =
   | "pre-cruise"
@@ -33,7 +36,6 @@ export type TripStage = {
   detailLinks: DetailLink[];
   phase: TripPhase;
   localTimezone?: string;
-  mapId: MapId;
   mapHighlight?: string;
 };
 
