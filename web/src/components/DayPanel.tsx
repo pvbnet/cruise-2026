@@ -1,3 +1,4 @@
+import { GOOGLE_PHOTOS_ALBUMS } from "../config";
 import { getStageLabel } from "../data/tripStages";
 import type { DetailLink, TripStage } from "../types";
 import { formatStageDate, timezoneLabel } from "../utils/dates";
@@ -29,6 +30,13 @@ function DetailLinkButton({ link }: { link: DetailLink }) {
 export function DayPanel({ stage, onClose, isMobile }: DayPanelProps) {
   const stageLabel = getStageLabel(stage);
   const formattedDate = formatStageDate(stage);
+  const albums = GOOGLE_PHOTOS_ALBUMS.filter((album) => album.href);
+  const albumLinks: DetailLink[] = albums.map((album) => ({
+    label: albums.length === 1 ? "Photos" : album.label,
+    href: album.href,
+    type: "photos",
+  }));
+  const socialLinks = [...albumLinks, ...stage.detailLinks];
 
   return (
     <article
@@ -73,27 +81,29 @@ export function DayPanel({ stage, onClose, isMobile }: DayPanelProps) {
           {stage.summary}
         </p>
 
-        <section className="mt-5">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-            Activities
-          </h3>
-          {stage.localTimezone && (
-            <p className="mt-1 text-xs text-stone-400">
-              Times in {timezoneLabel(stage.localTimezone)} (local)
-            </p>
-          )}
-          <div className="mt-3">
-            <ActivityList activities={stage.activities} />
-          </div>
-        </section>
+        {stage.activities.length > 0 && (
+          <section className="mt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              Activities
+            </h3>
+            {stage.localTimezone && (
+              <p className="mt-1 text-xs text-stone-400">
+                Times in {timezoneLabel(stage.localTimezone)} (local)
+              </p>
+            )}
+            <div className="mt-3">
+              <ActivityList activities={stage.activities} />
+            </div>
+          </section>
+        )}
 
-        {stage.detailLinks.length > 0 && (
+        {socialLinks.length > 0 && (
           <section className="mt-6">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
               Photos & Social
             </h3>
             <div className="mt-3 flex flex-wrap gap-2">
-              {stage.detailLinks.map((link) => (
+              {socialLinks.map((link) => (
                 <DetailLinkButton key={link.href} link={link} />
               ))}
             </div>

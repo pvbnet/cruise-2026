@@ -5,12 +5,6 @@ type ActivityListProps = {
 };
 
 export function ActivityList({ activities }: ActivityListProps) {
-  if (activities.length === 0) {
-    return (
-      <p className="text-sm italic text-stone-500">No scheduled activities.</p>
-    );
-  }
-
   return (
     <ul className="space-y-3">
       {activities.map((activity, index) => (

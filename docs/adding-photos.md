@@ -1,55 +1,42 @@
 # Adding Photos & Social Links
 
-This guide explains how to add **Google Photos** album links and **Instagram** post links to each day of the travel blog. Links appear as buttons in the day detail panel when a stage has entries in its `detailLinks` array.
+The day detail panel can show a **Photos** button (one shared Google Photos album for the whole trip) and optional Instagram or other links per day.
 
-## Overview
+## Google Photos (one shared album)
 
-1. Create or find the photo album or Instagram post
-2. Copy the share URL
-3. Add it to the matching stage in `web/src/data/tripStages.ts`
-4. Rebuild and deploy to Firebase Hosting
+Both of you add selected photos to **one** public album from your own phones. Visitors open that album from a Photos button on every day.
 
-Stages with no `detailLinks` entries show no Photos & Social section.
+### Step 1: Create the album
 
----
+1. Open [Google Photos](https://photos.google.com/) on one phone or computer
+2. Create an album (e.g. **Cruise 2026**)
+3. In the album, **Invite** the other person’s Google account and allow them to **add photos**
 
-## Google Photos (recommended for day albums)
+You do not need to switch to a shared Gmail on both phones. Each person stays in their own Photos app, opens the shared album, and adds shots from their library.
 
-Best for uploading many photos from your phone during the trip.
-
-### Step 1: Create a shared album
-
-1. Open [Google Photos](https://photos.google.com/) on your phone or computer
-2. Create a new album (e.g. **Aug 18 — Athens**)
-3. Add photos to the album
-
-### Step 2: Get the share link
+### Step 2: Get the public share link
 
 1. Open the album
-2. Tap **Share** (or the share icon)
+2. Tap **Share**
 3. Enable **Link sharing** / **Create link**
-4. Set access to **Anyone with the link** (required for public blog visitors)
-5. Copy the URL (looks like `https://photos.app.goo.gl/...` or `https://photos.google.com/share/...`)
+4. Set access to **Anyone with the link** (required for blog visitors)
+5. Copy the URL (`https://photos.app.goo.gl/...` or `https://photos.google.com/share/...`)
 
-### Step 3: Add to the travel blog
+### Step 3: Add the URL to the app (once)
 
-Open `web/src/data/tripStages.ts` and find the stage (search by date or `id`, e.g. `day-1` for August 18).
-
-Add a `detailLinks` entry:
+Open `web/src/config.ts` and set `href` on the album entry:
 
 ```ts
-detailLinks: [
-  {
-    label: "Photos",
-    href: "https://photos.app.goo.gl/YOUR_ALBUM_ID",
-    type: "photos",
-  },
-],
+export const GOOGLE_PHOTOS_ALBUMS: { label: string; href: string }[] = [
+  { label: "Photos", href: "https://photos.app.goo.gl/YOUR_ALBUM_ID" },
+];
 ```
 
-You can add multiple links per stage (e.g. both Google Photos and Instagram).
+Empty `href` values are hidden, so the button does not appear until the link is pasted.
 
-### Step 4: Deploy
+The list can hold more than one album. One album shows a single **Photos** button; two or more show a labeled button for each.
+
+### Step 4: Deploy once
 
 ```bash
 cd web
@@ -58,22 +45,27 @@ cd ..
 firebase deploy
 ```
 
+After this, adding photos to the album during the trip does **not** require another deploy.
+
+### During the trip
+
+Each person, on their own phone and Google account:
+
+1. Open the shared album in Google Photos
+2. Add the photos you want visitors to see
+
 ---
 
-## Instagram (recommended for highlights)
+## Instagram (optional, per day)
 
-Best for individual posts or a trip hashtag feed. Posts must be **public** for visitors to view them.
+Best for individual public posts. These still go on a specific stage in `web/src/data/tripStages.ts`.
 
 ### Step 1: Get the post URL
 
-1. Open the Instagram post in a browser (or app → Share → Copy link)
+1. Open the Instagram post (or app → Share → Copy link)
 2. Copy the URL, e.g. `https://www.instagram.com/p/ABC123xyz/`
 
-For a profile link: `https://www.instagram.com/yourusername/`
-
-### Step 2: Add to the travel blog
-
-In `web/src/data/tripStages.ts`, add to the matching stage:
+### Step 2: Add to the matching stage
 
 ```ts
 detailLinks: [
@@ -87,11 +79,11 @@ detailLinks: [
 
 ### Step 3: Deploy
 
-Same as Google Photos — rebuild and `firebase deploy`.
+Rebuild and `firebase deploy` (needed only when `detailLinks` change).
 
 ---
 
-## Finding the right stage
+## Finding the right stage (Instagram / extra links)
 
 | Date | Stage `id` | `dayNumber` |
 |------|------------|-------------|
@@ -117,32 +109,9 @@ Same as Google Photos — rebuild and `firebase deploy`.
 
 ---
 
-## Example: both Google Photos and Instagram on one day
-
-```ts
-{
-  id: "day-2",
-  // ... other fields ...
-  detailLinks: [
-    {
-      label: "Photos",
-      href: "https://photos.app.goo.gl/example-athens",
-      type: "photos",
-    },
-    {
-      label: "Instagram",
-      href: "https://www.instagram.com/p/example/",
-      type: "instagram",
-    },
-  ],
-},
-```
-
----
-
 ## Notes
 
-- Links open in a new browser tab
-- No login is required on the blog itself — only on Google Photos / Instagram when viewing
-- To remove a link, delete the entry from `detailLinks` and redeploy
-- Diary entries (`type: "diary"`) can be added the same way if you link to a blog post or note elsewhere
+- Album and Instagram links open in a new browser tab
+- No login is required on the blog — only on Google Photos / Instagram when viewing
+- To hide the Photos button, set `href` to `""` and redeploy
+- Diary entries (`type: "diary"`) can still be added on a stage via `detailLinks`

@@ -85,7 +85,7 @@ Edit `web/src/data/mapMarkers.ts` if highlight dots need adjustment on the stati
 
 ### Photos & Instagram links
 
-See [docs/adding-photos.md](../docs/adding-photos.md) for step-by-step instructions.
+See [docs/adding-photos.md](../docs/adding-photos.md). The trip album URL lives in `web/src/config.ts` (`GOOGLE_PHOTOS_ALBUMS`). Instagram and other per-day links still go in `tripStages.ts`.
 
 ## Project structure
 

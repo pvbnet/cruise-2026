@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { VIKING_CRUISE_URL } from "./config";
 import { getStageById } from "./data/tripStages";
 import { getCurrentStageId } from "./hooks/useCurrentStage";
 import { Header } from "./components/Header";
@@ -26,6 +27,17 @@ export default function App() {
       <Header stage={selectedStage} />
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+        <h2 className="font-serif text-xl font-bold text-stone-900 sm:text-2xl">
+          Itinerary
+        </h2>
+        <a
+          href={VIKING_CRUISE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 mb-4 inline-block text-sm text-amber-700 underline decoration-amber-300 underline-offset-2 hover:text-amber-900"
+        >
+          Viking cruise details
+        </a>
         <div className="lg:grid lg:grid-cols-[minmax(0,280px)_1fr] lg:gap-8 lg:items-start">
           {/* Timeline column */}
           <section className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-2">
