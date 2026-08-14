@@ -57,7 +57,11 @@ Output is written to `web/dist/`.
    }
    ```
 
-4. Hosting is already configured in `firebase.json` (public dir: `web/dist`, SPA rewrites enabled).
+4. Hosting is already configured in `firebase.json`. By default, firebase will deploy to the default site named after the Firebase project. Here, the default site is `cruise-2026-8b018.web.app`.
+
+5. You might be able to utilize a site with a friendlier URL (depending on availability of the name in firebase). You can add additional sites in the firebase console on the web, under the "Hosting" tab. 
+
+In this project, we added a site with the ID `jp-cruise` in the console. To deploy to the `jp-cruise` site,  we just added a single line to `firebase.json` in this repository, stating the site ID `jp-cruise`. Now firebase will deploy to `https://jp-cruise.web.app`.
 
 ### Deploy
 
@@ -67,7 +71,7 @@ From the repo root:
 cd web && npm run build && cd .. && firebase deploy
 ```
 
-Or only hosting:
+Or only hosting (publishes to `https://jp-cruise.web.app`):
 
 ```bash
 firebase deploy --only hosting
