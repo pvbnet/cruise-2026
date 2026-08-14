@@ -87,6 +87,10 @@ Edit `web/src/data/mapMarkers.ts` if highlight dots need adjustment on the stati
 
 See [docs/adding-photos.md](../docs/adding-photos.md). The trip album URL lives in `web/src/config.ts` (`GOOGLE_PHOTOS_ALBUMS`). Instagram and other per-day links still go in `tripStages.ts`.
 
+### Diary entries
+
+See [docs/adding-diary.md](../docs/adding-diary.md). Put the form **Publish** / `viewform` link in `GOOGLE_FORM_URL`, and the Sheet **Publish to web** CSV link in `GOOGLE_DIARY_CSV_URL` (`web/src/config.ts`). Those are two different Google steps.
+
 ## Project structure
 
 ```

@@ -18,10 +18,21 @@ export function Timeline({
   const currentNodeRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
-    currentNodeRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    });
+    const node = currentNodeRef.current;
+    if (!node) return;
+
+    const scroller = node.closest("[data-timeline-scroll]");
+    if (!(scroller instanceof HTMLElement)) return;
+    if (scroller.scrollHeight <= scroller.clientHeight) return;
+
+    const top =
+      node.getBoundingClientRect().top -
+      scroller.getBoundingClientRect().top +
+      scroller.scrollTop -
+      scroller.clientHeight / 2 +
+      node.clientHeight / 2;
+
+    scroller.scrollTo({ top, behavior: "smooth" });
   }, [currentStageId]);
 
   return (

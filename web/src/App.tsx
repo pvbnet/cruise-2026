@@ -40,7 +40,10 @@ export default function App() {
         </a>
         <div className="lg:grid lg:grid-cols-[minmax(0,280px)_1fr] lg:gap-8 lg:items-start">
           {/* Timeline column */}
-          <section className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-2">
+          <section
+            data-timeline-scroll
+            className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-2"
+          >
             <Timeline
               currentStageId={currentStageId}
               selectedStageId={selectedStageId}

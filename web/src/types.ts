@@ -46,3 +46,10 @@ export type MapMarker = {
 };
 
 export type StageStatus = "past" | "current" | "future";
+
+export type DiaryEntry = {
+  timestamp: Date;
+  date: string;
+  text: string;
+  email?: string;
+};

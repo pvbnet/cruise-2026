@@ -1,5 +1,7 @@
-import { GOOGLE_PHOTOS_ALBUMS } from "../config";
+import { format, parseISO } from "date-fns";
+import { GOOGLE_FORM_URL } from "../config";
 import { getStageLabel } from "../data/tripStages";
+import { entriesForStage, useDiaryEntries } from "../hooks/useDiaryEntries";
 import type { DetailLink, TripStage } from "../types";
 import { formatStageDate, timezoneLabel } from "../utils/dates";
 import { ActivityList } from "./ActivityList";
@@ -30,13 +32,9 @@ function DetailLinkButton({ link }: { link: DetailLink }) {
 export function DayPanel({ stage, onClose, isMobile }: DayPanelProps) {
   const stageLabel = getStageLabel(stage);
   const formattedDate = formatStageDate(stage);
-  const albums = GOOGLE_PHOTOS_ALBUMS.filter((album) => album.href);
-  const albumLinks: DetailLink[] = albums.map((album) => ({
-    label: albums.length === 1 ? "Photos" : album.label,
-    href: album.href,
-    type: "photos",
-  }));
-  const socialLinks = [...albumLinks, ...stage.detailLinks];
+  const { entries: allDiaryEntries } = useDiaryEntries();
+  const diaryEntries = entriesForStage(allDiaryEntries, stage);
+  const showDiary = Boolean(GOOGLE_FORM_URL) || diaryEntries.length > 0;
 
   return (
     <article
@@ -64,16 +62,21 @@ export function DayPanel({ stage, onClose, isMobile }: DayPanelProps) {
             <p className="mt-0.5 text-sm text-stone-500">{stage.location}</p>
           )}
         </div>
-        {onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
-            aria-label="Close panel"
-          >
-            ✕
-          </button>
-        )}
+        <div className="flex shrink-0 items-start gap-2">
+          {stage.detailLinks.map((link) => (
+            <DetailLinkButton key={link.href} link={link} />
+          ))}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
+              aria-label="Close panel"
+            >
+              ✕
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 py-4">
@@ -97,16 +100,43 @@ export function DayPanel({ stage, onClose, isMobile }: DayPanelProps) {
           </section>
         )}
 
-        {socialLinks.length > 0 && (
+        {showDiary && (
           <section className="mt-6">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-              Photos & Social
+              Travel Log
             </h3>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {socialLinks.map((link) => (
-                <DetailLinkButton key={link.href} link={link} />
-              ))}
-            </div>
+            {diaryEntries.length > 0 && (
+              <ul className="mt-4 space-y-4">
+                {diaryEntries.map((entry) => (
+                  <li key={`${entry.date}-${entry.timestamp.toISOString()}`}>
+                    <p className="text-xs font-medium tabular-nums text-amber-800">
+                      {format(parseISO(entry.date), "MMMM d, yyyy")}
+                      {" · "}
+                      {format(entry.timestamp, "h:mm a")}
+                    </p>
+                    {entry.email && (
+                      <p className="mt-0.5 text-xs text-stone-400">
+                        {entry.email}
+                      </p>
+                    )}
+                    <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-stone-700">
+                      {entry.text}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {GOOGLE_FORM_URL && (
+              <div className={diaryEntries.length > 0 ? "mt-4" : "mt-3"}>
+                <DetailLinkButton
+                  link={{
+                    label: "Add new entry",
+                    href: GOOGLE_FORM_URL,
+                    type: "diary",
+                  }}
+                />
+              </div>
+            )}
           </section>
         )}
       </div>
