@@ -79,7 +79,7 @@ export function DayPanel({ stage, onClose, isMobile }: DayPanelProps) {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-4">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
         <p className="text-sm leading-relaxed text-stone-600">
           {stage.summary}
         </p>

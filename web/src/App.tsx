@@ -52,7 +52,7 @@ export default function App() {
           </section>
 
           {/* Desktop panel */}
-          <section className="mt-6 hidden lg:block lg:mt-0 lg:min-h-[calc(100vh-8rem)]">
+          <section className="mt-6 hidden lg:mt-0 lg:block lg:max-h-[calc(100vh-8rem)] lg:min-h-[calc(100vh-8rem)]">
             {selectedStage && (
               <DayPanel stage={selectedStage} />
             )}
@@ -80,7 +80,7 @@ export default function App() {
                 onClick={() => setMobilePanelOpen(false)}
                 aria-hidden
               />
-              <div className="fixed inset-x-0 bottom-0 z-50 max-h-[75vh] lg:hidden">
+              <div className="fixed inset-x-0 bottom-0 z-50 flex h-[75vh] max-h-[75vh] flex-col overflow-hidden lg:hidden">
                 <DayPanel
                   stage={selectedStage}
                   onClose={() => setMobilePanelOpen(false)}
