@@ -48,7 +48,7 @@ Viking Cruise: [*Ancient Mediterranean Treasures*](https://www.vikingcruises.com
 
 ### August 25 - Day 8: Istanbul, Turkey
 - Disembark in Istanbul 
-- All day Viking tour of Istanbul: Blue Mosque, Bosphorus cruise & lunch, Grand Bazaar
+- All day Viking tour of Istanbul: Blue Mosque, Hagia Sophia, Bosphorus cruise & lunch, Grand Bazaar
 - Conrad hotel — night 1 of 2
 
 ### August 26 - Day 9: Istanbul, Turkey

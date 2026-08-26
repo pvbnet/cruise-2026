@@ -208,7 +208,7 @@ export const tripStages: TripStage[] = [
       {
         time: "All day",
         label:
-          "Viking tour: Blue Mosque, Bosphorus cruise & lunch, Grand Bazaar",
+          "Viking tour: Blue Mosque, Hagia Sophia, Bosphorus cruise & lunch, Grand Bazaar",
       },
       { label: "Conrad hotel — night 1 of 2" },
     ],

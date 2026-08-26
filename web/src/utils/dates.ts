@@ -8,7 +8,7 @@ export function formatStageDate(stage: TripStage): string | null {
 
 export function formatShortDate(stage: TripStage): string | null {
   if (!stage.date) return null;
-  return format(parseISO(stage.date), "MMM d");
+  return format(parseISO(stage.date), "EEE MMM d");
 }
 
 export function timezoneLabel(tz: string): string {
