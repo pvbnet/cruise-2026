@@ -115,7 +115,11 @@ export function useDiaryEntries(): {
         const rows = (parsed.data ?? [])
           .map(parseRow)
           .filter((entry): entry is DiaryEntry => entry !== null)
-          .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
+          .sort((a, b) => {
+            const byDate = a.date.localeCompare(b.date);
+            if (byDate !== 0) return byDate;
+            return a.timestamp.getTime() - b.timestamp.getTime();
+          });
         if (!cancelled) {
           setEntries(rows);
           setError(null);
