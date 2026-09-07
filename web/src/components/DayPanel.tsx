@@ -111,8 +111,6 @@ export function DayPanel({ stage, onClose, isMobile }: DayPanelProps) {
                   <li key={`${entry.date}-${entry.timestamp.toISOString()}`}>
                     <p className="text-xs font-medium tabular-nums text-amber-800">
                       {format(parseISO(entry.date), "MMMM d, yyyy")}
-                      {" · "}
-                      {format(entry.timestamp, "h:mm a")}
                     </p>
                     {entry.email && (
                       <p className="mt-0.5 text-xs text-stone-400">

@@ -26,8 +26,8 @@ export const tripStages: TripStage[] = [
     kind: "day",
     dayNumber: 0,
     date: "2026-08-17",
-    title: "Depart from Portland",
-    location: "Portland, OR → Athens",
+    title: "Depart from Portland to Athens",
+    location: "Portland, OR",
     summary:
       "Long travel day: two United flights from Portland via Chicago, arriving in Athens the next morning.",
     activities: [
@@ -51,7 +51,7 @@ export const tripStages: TripStage[] = [
     dayNumber: 1,
     date: "2026-08-18",
     title: "Athens, Greece",
-    location: "Athens (Piraeus)",
+    location: "Athens",
     summary:
       "Arrive in Athens, transfer to the cruise terminal in Piraeus, and board the Viking ship.",
     activities: [
@@ -73,7 +73,7 @@ export const tripStages: TripStage[] = [
     dayNumber: 2,
     date: "2026-08-19",
     title: "Athens (Piraeus), Greece",
-    location: "Athens (Piraeus)",
+    location: "Athens",
     summary:
       "Full day in Athens: Acropolis and Parthenon tour in the morning, Viking panoramic tour and Archaeological Museum in the afternoon.",
     activities: [
@@ -98,7 +98,7 @@ export const tripStages: TripStage[] = [
     dayNumber: 3,
     date: "2026-08-20",
     title: "Crete (Heraklion), Greece",
-    location: "Heraklion",
+    location: "Crete",
     summary:
       "Port day in Heraklion, Crete — Viking tour including the Archaeological Museum.",
     activities: [
@@ -134,7 +134,7 @@ export const tripStages: TripStage[] = [
     dayNumber: 5,
     date: "2026-08-22",
     title: "Ephesus (Kuşadası), Turkey",
-    location: "Kuşadası",
+    location: "Ephesus",
     summary:
       "Two excursions from Kuşadası: an independent Ancient Ephesus & Mary's House tour in the morning, and a Viking Ephesus tour in the afternoon (to cancel).",
     activities: [
@@ -159,7 +159,7 @@ export const tripStages: TripStage[] = [
     dayNumber: 6,
     date: "2026-08-23",
     title: "Troy (Çanakkale), Turkey",
-    location: "Çanakkale",
+    location: "Troy",
     summary:
       "Visit the legendary site of Troy and explore Çanakkale on a Viking shore excursion.",
     activities: [
@@ -204,13 +204,11 @@ export const tripStages: TripStage[] = [
     summary:
       "Disembark the Viking ship and spend the day touring Istanbul — Blue Mosque, Bosphorus cruise with lunch, and the Grand Bazaar. First night at the Conrad hotel.",
     activities: [
-      { label: "Disembark in Istanbul" },
       {
-        time: "All day",
+        time: "8:30 AM–4:30 PM",
         label:
           "Viking tour: Blue Mosque, Hagia Sophia, Bosphorus cruise & lunch, Grand Bazaar",
       },
-      { label: "Conrad hotel — night 1 of 2" },
     ],
     detailLinks: [],
     phase: "istanbul",
@@ -226,10 +224,7 @@ export const tripStages: TripStage[] = [
     location: "Istanbul",
     summary:
       "Free day to explore Istanbul on our own. Second night at the Conrad hotel.",
-    activities: [
-      { label: "Istanbul on our own" },
-      { label: "Conrad hotel — night 2 of 2" },
-    ],
+    activities: [],
     detailLinks: [],
     phase: "istanbul",
     localTimezone: "Europe/Istanbul",
@@ -241,18 +236,14 @@ export const tripStages: TripStage[] = [
     dayNumber: 10,
     date: "2026-08-27",
     title: "Istanbul → Amsterdam",
-    location: "Istanbul → Amsterdam",
+    location: "Istanbul",
     summary:
       "Check out of the Conrad, fly to Amsterdam, and check in at Hotel Amrath for the first of six nights.",
     activities: [
       {
-        label: "Hotel check-out & transfer to Istanbul airport (arranged by Viking)",
-      },
-      {
         time: "2:55–5:25 PM",
         label: "TK1953 — Istanbul → Amsterdam",
       },
-      { label: "Check in at Hotel Amrath, Amsterdam (night 1 of 6)" },
     ],
     detailLinks: [],
     phase: "amsterdam",
@@ -266,7 +257,7 @@ export const tripStages: TripStage[] = [
     date: "2026-08-28",
     title: "Amsterdam",
     location: "Amsterdam",
-    summary: "First full day in Amsterdam. Staying at Hotel Amrath.",
+    summary: "First full day in Amsterdam. Visiting friends and family. Staying at Hotel Amrath.",
     activities: [],
     detailLinks: [],
     phase: "amsterdam",
@@ -279,7 +270,7 @@ export const tripStages: TripStage[] = [
     date: "2026-08-29",
     title: "Amsterdam",
     location: "Amsterdam",
-    summary: "Exploring Amsterdam. Staying at Hotel Amrath.",
+    summary: "Visiting friends and family. Staying at Grand Hotel Amrath in Amsterdam.",
     activities: [],
     detailLinks: [],
     phase: "amsterdam",
@@ -292,7 +283,7 @@ export const tripStages: TripStage[] = [
     date: "2026-08-30",
     title: "Amsterdam",
     location: "Amsterdam",
-    summary: "Exploring Amsterdam. Staying at Hotel Amrath.",
+    summary: "Visiting friends and family. Staying at Grand Hotel Amrath in Amsterdam.",
     activities: [],
     detailLinks: [],
     phase: "amsterdam",
@@ -305,7 +296,7 @@ export const tripStages: TripStage[] = [
     date: "2026-08-31",
     title: "Amsterdam",
     location: "Amsterdam",
-    summary: "Exploring Amsterdam. Staying at Hotel Amrath.",
+    summary: "Visiting friends and family. Staying at Grand Hotel Amrath in Amsterdam.",
     activities: [],
     detailLinks: [],
     phase: "amsterdam",
@@ -318,7 +309,7 @@ export const tripStages: TripStage[] = [
     date: "2026-09-01",
     title: "Amsterdam",
     location: "Amsterdam",
-    summary: "Last full day in Amsterdam. Staying at Hotel Amrath.",
+    summary: "Last full day in Amsterdam. Visiting friends and family. Staying at Grand Hotel Amrath in Amsterdam.",
     activities: [],
     detailLinks: [],
     phase: "amsterdam",
@@ -329,8 +320,8 @@ export const tripStages: TripStage[] = [
     kind: "day",
     dayNumber: 16,
     date: "2026-09-02",
-    title: "Depart from Amsterdam",
-    location: "Amsterdam → Portland",
+    title: "Depart from Amsterdam to Portland",
+    location: "Amsterdam",
     summary:
       "Fly home from Amsterdam via San Francisco — two United flights back to Portland.",
     activities: [
