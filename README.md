@@ -1,6 +1,6 @@
 # Cruise 2026 Travel Blog
 
-A wedding anniversary trip site for our 2026 journey from Portland to Athens, aboard Viking’s *Ancient Mediterranean Treasures* cruise, through Istanbul and Amsterdam, and home again.
+A wedding anniversary trip site for our 2026 journey from Portland to Athens, aboard Viking's *Ancient Mediterranean Treasures* cruise, through Istanbul and Amsterdam, and home again.
 
 The site is live at [jp-cruise.web.app](https://jp-cruise.web.app).
 
@@ -30,4 +30,4 @@ npm run dev
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
